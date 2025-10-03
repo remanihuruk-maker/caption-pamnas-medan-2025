@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Copy Text Bonsai</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    .copy-box {
+      border: 1px solid #ddd;
+      padding: 15px;
+      border-radius: 8px;
+      background: #f9f9f9;
+      white-space: pre-line; /* supaya baris teks sama dengan aslinya */
+    }
+    .copy-btn {
+      background-color: #4CAF50;
+      border: none;
+      color: white;
+      padding: 10px 18px;
+      margin-top: 10px;
+      font-size: 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .copy-btn:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="copy-box" id="textToCopy">
+🌳✨ Pameran & Kontes Bonsai Nasional Medan 2025 hadir di Lapangan Astaka, Dispora Pemprovsu! 
+Dengan tema "Kolaborasi Bonsai Berkah", acara ini akan menampilkan koleksi bonsai terbaik dari seluruh Indonesia.
+
+📅 6 – 18 November 2025
+📍 Medan, Sumatera Utara
+
+Jangan lewatkan kesempatan untuk melihat pameran bonsai terbesar, kontes bonsai nasional, sekaligus ajang silaturahmi para pecinta bonsai. 🌱
+
+#PameranBonsaiNasional #KontesBonsaiNasional #BonsaiMedan #PameranBonsaiMedan2025 #PamNasMedan #PamNasMedan2025 #KolaborasiBonsaiBerkah #PPBIMedan #AstakaMedan #PecintaBonsai #KomunitasBonsai #BonsaiIndonesia
+  </div>
+
+  <button class="copy-btn" onclick="copyText()">📋 Copy Teks</button>
+
+  <script>
+    function copyText() {
+      var text = document.getElementById("textToCopy").innerText;
+      navigator.clipboard.writeText(text).then(function() {
+        let btn = document.querySelector(".copy-btn");
+        btn.innerText = "✅ Teks Tercopy!";
+        setTimeout(()=>{ btn.innerText = "📋 Copy Teks"; }, 2000);
+      }, function(err) {
+        alert("Gagal menyalin teks: " + err);
+      });
+    }
+  </script>
+
+</body>
+</html>
